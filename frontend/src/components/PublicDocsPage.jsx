@@ -443,18 +443,52 @@ export function PublicDocsPage() {
             <div className="glass-card rounded-2xl p-5 space-y-4 print-avoid-break">
               <h3 className="font-display text-[1.125rem] font-semibold">Team Lonewolves</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 print:grid-cols-2">
-                {(doc.team_members || []).map((m, idx) => (
-                  <div key={`${m.name}-${idx}`} className="rounded-xl border border-stone-200 dark:border-stone-800 p-4 flex items-center gap-3 print-avoid-break">
-                    <div className="w-11 h-11 rounded-full bg-emerald-700 text-white font-semibold flex items-center justify-center shrink-0 text-[0.875rem]">
-                      {m.initials || m.name.slice(0, 2).toUpperCase()}
+                {(doc.team_members || []).map((m, idx) => {
+                  const content = (
+                    <>
+                      {m.avatar_url ? (
+                        <img
+                          src={m.avatar_url}
+                          alt={m.name}
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.style.display = "none";
+                          }}
+                          className="w-11 h-11 rounded-full object-cover border border-stone-200 dark:border-stone-700 shrink-0"
+                        />
+                      ) : (
+                        <div className="w-11 h-11 rounded-full bg-emerald-700 text-white font-semibold flex items-center justify-center shrink-0 text-[0.875rem]">
+                          {m.initials || m.name.slice(0, 2).toUpperCase()}
+                        </div>
+                      )}
+                      <div className="min-w-0">
+                        <p className="font-semibold text-[0.8125rem] truncate">{m.name}</p>
+                        <p className="text-[0.75rem] text-stone-500 truncate">{m.role}</p>
+                        {m.email && <p className="text-xs font-mono text-stone-400 truncate">{m.email}</p>}
+                        {m.github && (
+                          <p className="text-xs text-emerald-700 dark:text-emerald-400 truncate">
+                            @{m.github.split("/").pop()}
+                          </p>
+                        )}
+                      </div>
+                    </>
+                  );
+                  return m.github ? (
+                    <a
+                      key={`${m.name}-${idx}`}
+                      href={m.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-xl border border-stone-200 dark:border-stone-800 hover:border-emerald-600 p-4 flex items-center gap-3 transition-colors print-avoid-break"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div key={`${m.name}-${idx}`} className="rounded-xl border border-stone-200 dark:border-stone-800 p-4 flex items-center gap-3 print-avoid-break">
+                      {content}
                     </div>
-                    <div className="min-w-0">
-                      <p className="font-semibold text-[0.8125rem] truncate">{m.name}</p>
-                      <p className="text-[0.75rem] text-stone-500 truncate">{m.role}</p>
-                      {m.email && <p className="text-xs font-mono text-stone-400 truncate">{m.email}</p>}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </section>

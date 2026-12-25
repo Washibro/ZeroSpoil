@@ -242,13 +242,40 @@ npm run dev
 
 ## Team Lonewolves
 
-| Avatar | Member | Role | GitHub |
-| :---: | :--- | :--- | :--- |
-| <a href="https://github.com/Washibro"><img src="https://github.com/Washibro.png?size=100" width="48" height="48" alt="Abir Washi"></a> | **Abir Washi** | Leader · Product/UX Designer | [@Washibro](https://github.com/Washibro) |
-| <a href="https://github.com/tajul242"><img src="https://github.com/tajul242.png?size=100" width="48" height="48" alt="Khandakar Tajul Islam"></a> | **Khandakar Tajul Islam** | AI/ML Engineer | [@tajul242](https://github.com/tajul242) |
-| <a href="https://github.com/gaziatiqullah"><img src="https://github.com/gaziatiqullah.png?size=100" width="48" height="48" alt="Gazi Atiq Ullah Nabil"></a> | **Gazi Atiq Ullah Nabil** | Full-Stack Developer | [@gaziatiqullah](https://github.com/gaziatiqullah) |
-| <a href="https://github.com/sheikhmahirfaisal"><img src="https://github.com/sheikhmahirfaisal.png?size=100" width="48" height="48" alt="Sheikh Mahir Faisal"></a> | **Sheikh Mahir Faisal** | Domain Expert | [@sheikhmahirfaisal](https://github.com/sheikhmahirfaisal) |
-| <a href="https://github.com/shaidur-71"><img src="https://github.com/shaidur-71.png?size=100" width="48" height="48" alt="Shaidur Rahman Shanu"></a> | **Shaidur Rahman Shanu** | Team Lead | [@shaidur-71](https://github.com/shaidur-71) |
+<p>
+  <a href="https://github.com/Washibro"><img src="https://github.com/Washibro.png?size=112" width="52" height="52" align="left" alt="Abir Washi"></a>
+  <strong>Abir Washi</strong><br>
+  Leader · Product/UX Designer
+</p>
+<br>
+
+<p>
+  <a href="https://github.com/tajul242"><img src="https://github.com/tajul242.png?size=112" width="52" height="52" align="left" alt="Khandakar Tajul Islam"></a>
+  <strong>Khandakar Tajul Islam</strong><br>
+  AI/ML Engineer
+</p>
+<br>
+
+<p>
+  <a href="https://github.com/gaziatiqullah"><img src="https://github.com/gaziatiqullah.png?size=112" width="52" height="52" align="left" alt="Gazi Atiq Ullah Nabil"></a>
+  <strong>Gazi Atiq Ullah Nabil</strong><br>
+  Full-Stack Developer
+</p>
+<br>
+
+<p>
+  <a href="https://github.com/sheikhmahirfaisal"><img src="https://github.com/sheikhmahirfaisal.png?size=112" width="52" height="52" align="left" alt="Sheikh Mahir Faisal"></a>
+  <strong>Sheikh Mahir Faisal</strong><br>
+  Domain Expert
+</p>
+<br>
+
+<p>
+  <a href="https://github.com/shaidur-71"><img src="https://github.com/shaidur-71.png?size=112" width="52" height="52" align="left" alt="Shaidur Rahman Shanu"></a>
+  <strong>Shaidur Rahman Shanu</strong><br>
+  Team Lead
+</p>
+<br>
 
 ---
 
