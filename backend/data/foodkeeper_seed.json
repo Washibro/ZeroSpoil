@@ -12,8 +12,10 @@
     "refrigerated_hours": 168,
     "optimal_temp_c": "1-4 C",
     "humidity_sensitivity": "Low (Sealed)",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Clean white carton / opaque white milk",
     "spoilage_indicators": "Sour odor, curdling, carton bloating; discard immediately if held above 4 C for over 2 hours.",
-    "dhaka_handling_rule": "Maintain unbroken 2-4 C cold chain during Satmasjid Road and Gulshan transit; trigger 20-40% markdown at <= 48h remaining."
+    "dhaka_handling_rule": "Maintain unbroken 2-4 C cold chain across Gulshan and Dhanmondi transit; propose 20-40% markdown at <= 48h remaining."
   },
   {
     "guideline_id": "USDA-FK-102",
@@ -28,24 +30,10 @@
     "refrigerated_hours": 240,
     "optimal_temp_c": "2-4 C",
     "humidity_sensitivity": "Low",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Creamy white sealed tub",
     "spoilage_indicators": "Excess whey separation, mold spots on rim, sharp acidic smell.",
-    "dhaka_handling_rule": "Rotate strictly by FEFO; prioritize front-facing chiller placement at Agora Gulshan 2 and Unimart Banani."
-  },
-  {
-    "guideline_id": "USDA-FK-103",
-    "sku": "ZS-DAI-003",
-    "name": "Fresh Paneer Block",
-    "category": "Dairy",
-    "brand": "Milk Vita",
-    "packaging": "Vacuum Sealed Pouch",
-    "unit": "kg",
-    "unit_price_bdt": 680.0,
-    "pantry_hours": 2,
-    "refrigerated_hours": 144,
-    "optimal_temp_c": "1-4 C",
-    "humidity_sensitivity": "Medium",
-    "spoilage_indicators": "Slimy surface film, yellowing edges, rancid odor.",
-    "dhaka_handling_rule": "High unit value SKU; rebalance between Gulshan and Dhanmondi branches before 36h expiry mark."
+    "dhaka_handling_rule": "Rotate strictly by FEFO; prioritize front chiller shelves at high-footfall Gulshan-2 and Banani branches."
   },
   {
     "guideline_id": "USDA-FK-201",
@@ -60,8 +48,10 @@
     "refrigerated_hours": 120,
     "optimal_temp_c": "10-13 C",
     "humidity_sensitivity": "High (>80% accelerates fungal rot)",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Glossy crimson red to firm orange-red",
     "spoilage_indicators": "Soft bruised skin, leaking juice, dark stem mold.",
-    "dhaka_handling_rule": "During >30 C Dhaka afternoons, shift to 12 C cool zone and apply 25-30% markdown at 36h remaining."
+    "dhaka_handling_rule": "During >30 C Dhaka afternoons, shift to 12 C cool zone and propose 25-30% markdown at 36h remaining."
   },
   {
     "guideline_id": "USDA-FK-202",
@@ -76,8 +66,10 @@
     "refrigerated_hours": 72,
     "optimal_temp_c": "1-4 C",
     "humidity_sensitivity": "Very High",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Deep crisp emerald green leaves",
     "spoilage_indicators": "Wilting leaves, darkened slimy stems, ammonia-like odor.",
-    "dhaka_handling_rule": "Ultra-short 72h window; never over-dispatch on rainy days when Dhaka store footfall drops 15-20%."
+    "dhaka_handling_rule": "Ultra-short 72h window; trim morning dispatches on rainy days when walk-in traffic drops 14%."
   },
   {
     "guideline_id": "USDA-FK-203",
@@ -92,6 +84,8 @@
     "refrigerated_hours": 168,
     "optimal_temp_c": "7-10 C",
     "humidity_sensitivity": "Medium",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Bright glossy green pods",
     "spoilage_indicators": "Shrinking pods, moisture condensation causing black spots.",
     "dhaka_handling_rule": "Keep dry inside ventilated crates to prevent monsoon condensation rot."
   },
@@ -108,24 +102,118 @@
     "refrigerated_hours": 144,
     "optimal_temp_c": "10-12 C",
     "humidity_sensitivity": "Medium",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Firm medium-to-dark green skin",
     "spoilage_indicators": "Pitting below 7 C (chilling injury), soft watery ends, yellowing skin.",
     "dhaka_handling_rule": "Avoid sub-7 C deep chillers; store away from ethylene-emitting bananas and tomatoes."
   },
   {
     "guideline_id": "USDA-FK-205",
     "sku": "ZS-VEG-005",
-    "name": "Fresh Coriander (Dhone Pata)",
+    "name": "Eggplant / Brinjal (Begun)",
     "category": "Vegetables",
-    "brand": "Manikganj Greens",
-    "packaging": "Misted Clamshell Pack",
+    "brand": "Manikganj Farms",
+    "packaging": "Ventilated Crate",
     "unit": "kg",
-    "unit_price_bdt": 140.0,
-    "pantry_hours": 8,
-    "refrigerated_hours": 72,
-    "optimal_temp_c": "1-3 C",
+    "unit_price_bdt": 90.0,
+    "pantry_hours": 48,
+    "refrigerated_hours": 120,
+    "optimal_temp_c": "10-12 C",
+    "humidity_sensitivity": "Medium",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Smooth glossy deep purple skin with green calyx",
+    "spoilage_indicators": "Brown sunken patches, dull wrinkled skin, spongy soft spots.",
+    "dhaka_handling_rule": "Keep out of direct afternoon heat and sub-7 C chillers to avoid brown pitting."
+  },
+  {
+    "guideline_id": "USDA-FK-206",
+    "sku": "ZS-VEG-006",
+    "name": "Fresh Carrots (Gajor)",
+    "category": "Vegetables",
+    "brand": "Rangpur Root Co-op",
+    "packaging": "Perforated Poly Crate",
+    "unit": "kg",
+    "unit_price_bdt": 80.0,
+    "pantry_hours": 72,
+    "refrigerated_hours": 240,
+    "optimal_temp_c": "1-4 C",
+    "humidity_sensitivity": "Medium",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Firm vivid orange root",
+    "spoilage_indicators": "Rubbery bend, white surface blush, slimy black crown rot.",
+    "dhaka_handling_rule": "Hold in high-humidity crisper; divert cracked trimmings to animal feed partners."
+  },
+  {
+    "guideline_id": "USDA-FK-207",
+    "sku": "ZS-VEG-007",
+    "name": "Red Onion (Deshi Piaj)",
+    "category": "Vegetables",
+    "brand": "Pabna Storage Direct",
+    "packaging": "Breathable Jute Mesh Bag",
+    "unit": "kg",
+    "unit_price_bdt": 115.0,
+    "pantry_hours": 336,
+    "refrigerated_hours": 480,
+    "optimal_temp_c": "12-16 C",
+    "humidity_sensitivity": "High (dampness triggers neck rot)",
+    "naturally_brown_skin": true,
+    "natural_healthy_color": "Dry papery reddish-brown to copper outer skin",
+    "spoilage_indicators": "Wet soggy neck, black powdery mold, green sprouting, mushy soft scales.",
+    "dhaka_handling_rule": "Dry ambient airflow only; NEVER penalize natural copper-brown papery peel in Vision checks."
+  },
+  {
+    "guideline_id": "USDA-FK-208",
+    "sku": "ZS-VEG-008",
+    "name": "Deshi Potato (Alu)",
+    "category": "Vegetables",
+    "brand": "Munshiganj Cold Store",
+    "packaging": "Ventilated Crate (15kg)",
+    "unit": "kg",
+    "unit_price_bdt": 55.0,
+    "pantry_hours": 336,
+    "refrigerated_hours": 504,
+    "optimal_temp_c": "8-12 C",
+    "humidity_sensitivity": "Medium",
+    "naturally_brown_skin": true,
+    "natural_healthy_color": "Dry matte earthy tan-to-brown skin",
+    "spoilage_indicators": "Greening patches (-a* shift), fuzzy white/grey mold, wet sunken glossy rot, deep sprouts.",
+    "dhaka_handling_rule": "Store dark and dry; normal earthy brown peel is healthy. Route damaged/sprouted lots to animal feed or compost."
+  },
+  {
+    "guideline_id": "USDA-FK-209",
+    "sku": "ZS-VEG-009",
+    "name": "Local Ginger (Ada)",
+    "category": "Vegetables",
+    "brand": "Khagrachhari Hill Agro",
+    "packaging": "Slatted Bamboo Basket",
+    "unit": "kg",
+    "unit_price_bdt": 240.0,
+    "pantry_hours": 240,
+    "refrigerated_hours": 360,
+    "optimal_temp_c": "12-14 C",
+    "humidity_sensitivity": "High",
+    "naturally_brown_skin": true,
+    "natural_healthy_color": "Firm light golden-brown fibrous rhizome skin",
+    "spoilage_indicators": "Blue-green/white fuzzy mold, wet squishy tips, severely shriveled woody skin.",
+    "dhaka_handling_rule": "Avoid sealed plastic condensation; natural tan-brown peel is healthy baseline for Vision QA."
+  },
+  {
+    "guideline_id": "USDA-FK-210",
+    "sku": "ZS-VEG-010",
+    "name": "Button Mushroom (Fresh)",
+    "category": "Vegetables",
+    "brand": "Savar Mushroom Hub",
+    "packaging": "Breathable Paper Punnet",
+    "unit": "kg",
+    "unit_price_bdt": 380.0,
+    "pantry_hours": 24,
+    "refrigerated_hours": 96,
+    "optimal_temp_c": "2-4 C",
     "humidity_sensitivity": "Very High",
-    "spoilage_indicators": "Blackened wet foliage, collapsed stems.",
-    "dhaka_handling_rule": "Dispatch in smaller daily FEFO waves; auto-flag 40% markdown under 24h remaining."
+    "naturally_brown_skin": true,
+    "natural_healthy_color": "Dry firm off-white to light tan-brown cap",
+    "spoilage_indicators": "Slimy sticky sheen, dark watery spots, strong fishy/ammonia odor, shriveled gills.",
+    "dhaka_handling_rule": "96h chilled cap; route over-mature lots directly to Matuail/Keraniganj compost before sliming."
   },
   {
     "guideline_id": "USDA-FK-301",
@@ -140,8 +228,10 @@
     "refrigerated_hours": 120,
     "optimal_temp_c": "13-15 C",
     "humidity_sensitivity": "High (Ethylene active)",
-    "spoilage_indicators": "Stage 5-6 heavy brown spotting, split peel, fermented aroma.",
-    "dhaka_handling_rule": "Scan via Vision Ripeness Agent daily; trigger 30% markdown automatically when ripeness reaches Stage 5."
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Firm lime green (stage 2) to bright yellow (stage 4)",
+    "spoilage_indicators": "Heavy brown spotting (stage 5-6), split peel, fermented aroma.",
+    "dhaka_handling_rule": "Scan via Vision daily; propose 30% markdown at stage 5 or divert stage 7 to biogas."
   },
   {
     "guideline_id": "USDA-FK-302",
@@ -156,8 +246,10 @@
     "refrigerated_hours": 120,
     "optimal_temp_c": "10-13 C",
     "humidity_sensitivity": "High",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Golden yellow-green smooth peel",
     "spoilage_indicators": "Dark sunken sap spots, overly soft flesh near stem, sour fermentation.",
-    "dhaka_handling_rule": "High weekend velocity in Gulshan and Banani; rebalance surplus from Uttara before 40h threshold."
+    "dhaka_handling_rule": "High weekend velocity in Gulshan and Banani; rebalance surplus from northern branches before 40h."
   },
   {
     "guideline_id": "USDA-FK-303",
@@ -172,24 +264,46 @@
     "refrigerated_hours": 120,
     "optimal_temp_c": "8-12 C",
     "humidity_sensitivity": "Medium",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Green-amber to bright golden orange peel",
     "spoilage_indicators": "Water-soaked patches, mold near blossom end, mushy texture.",
-    "dhaka_handling_rule": "Trigger 25% dynamic markdown as soon as skin shifts >85% amber-orange."
+    "dhaka_handling_rule": "Propose 25% markdown when skin shifts >85% amber-orange."
   },
   {
     "guideline_id": "USDA-FK-304",
     "sku": "ZS-FRU-004",
-    "name": "Thai Guava (Peyara)",
+    "name": "Sapodilla / Sofeda",
     "category": "Fruits",
-    "brand": "Barishal Fresh",
-    "packaging": "Foam-Wrapped Produce Tray",
+    "brand": "Satkhira Orchard Co-op",
+    "packaging": "Cushioned Fruit Tray",
     "unit": "kg",
-    "unit_price_bdt": 95.0,
-    "pantry_hours": 48,
+    "unit_price_bdt": 175.0,
+    "pantry_hours": 72,
     "refrigerated_hours": 144,
-    "optimal_temp_c": "8-10 C",
+    "optimal_temp_c": "12-15 C",
     "humidity_sensitivity": "Medium",
-    "spoilage_indicators": "Bruised yellowing skin, softening flesh.",
-    "dhaka_handling_rule": "Keep refrigerated at 8-10 C; cross-dock excess crates to high-traffic Shwapno Dhanmondi."
+    "naturally_brown_skin": true,
+    "natural_healthy_color": "Uniform matte sandy-brown slightly grainy peel",
+    "spoilage_indicators": "Punctured wet oozing skin, white fuzzy mold, collapsed wrinkled shape, alcoholic odor.",
+    "dhaka_handling_rule": "Natural brown skin is PEAK FRESHNESS. Flag only wet rot, mold, or collapsed contour in Vision QA."
+  },
+  {
+    "guideline_id": "USDA-FK-305",
+    "sku": "ZS-FRU-005",
+    "name": "Crisp Red Apple",
+    "category": "Fruits",
+    "brand": "Dhaka Cold Import",
+    "packaging": "Molded Pulp Tray Carton",
+    "unit": "kg",
+    "unit_price_bdt": 290.0,
+    "pantry_hours": 168,
+    "refrigerated_hours": 336,
+    "optimal_temp_c": "1-4 C",
+    "humidity_sensitivity": "Low",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Glossy crimson red striped skin",
+    "spoilage_indicators": "Soft mealy brown bruises, skin shriveling, mold at core/stem.",
+    "dhaka_handling_rule": "Separate from leafy greens; high unit value prioritizes transfer over write-off."
   },
   {
     "guideline_id": "USDA-FK-401",
@@ -204,24 +318,10 @@
     "refrigerated_hours": 48,
     "optimal_temp_c": "0-2 C",
     "humidity_sensitivity": "Critical Cold-Chain",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Pale pink-white chilled meat inside sealed tray",
     "spoilage_indicators": "Grayish discoloration, sticky tacky surface, sulfurous odor.",
-    "dhaka_handling_rule": "Strict 48h USDA refrigerated limit and highest CO2e impact (4.5 kg/kg); enforce early 30% markdown at 24h left."
-  },
-  {
-    "guideline_id": "USDA-FK-402",
-    "sku": "ZS-PLTY-002",
-    "name": "Sonali Chicken Cuts (Chilled)",
-    "category": "Poultry",
-    "brand": "Bengal Meat",
-    "packaging": "Vacuum Cold-Chain Pack",
-    "unit": "kg",
-    "unit_price_bdt": 460.0,
-    "pantry_hours": 2,
-    "refrigerated_hours": 60,
-    "optimal_temp_c": "0-2 C",
-    "humidity_sensitivity": "Critical Cold-Chain",
-    "spoilage_indicators": "Off-odor upon opening, slimy sheen, broken vacuum seal.",
-    "dhaka_handling_rule": "Dispatch strictly in insulated reefer vans; zero tolerance for >4 C transit excursion."
+    "dhaka_handling_rule": "Strict 48h limit & highest CO2e impact (4.5 kg/kg); trigger 30% markdown at 24h left."
   },
   {
     "guideline_id": "USDA-FK-501",
@@ -236,8 +336,10 @@
     "refrigerated_hours": 48,
     "optimal_temp_c": "0-2 C",
     "humidity_sensitivity": "Critical Cold-Chain",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Bright firm silver-pink steaks on clean ice bed",
     "spoilage_indicators": "Cloudy eyes, dull gills, strong ammonia odor, soft flesh that does not spring back.",
-    "dhaka_handling_rule": "48h USDA fresh-fish ceiling; morning-only delivery wave with automatic 35% evening markdown if unsold."
+    "dhaka_handling_rule": "48h fresh-fish ceiling; morning delivery wave with 35% evening markdown if unsold."
   },
   {
     "guideline_id": "USDA-FK-601",
@@ -252,7 +354,9 @@
     "refrigerated_hours": 336,
     "optimal_temp_c": "4-7 C",
     "humidity_sensitivity": "Low",
+    "naturally_brown_skin": false,
+    "natural_healthy_color": "Uniform matte brown intact shells",
     "spoilage_indicators": "Cracked shells, watery egg whites, sulfurous smell.",
-    "dhaka_handling_rule": "Store away from pungent produce; long shelf-life buffer stabilizes weekend Dhaka replenishment."
+    "dhaka_handling_rule": "Store away from pungent onions/produce; long buffer stabilizes weekend replenishment."
   }
 ]

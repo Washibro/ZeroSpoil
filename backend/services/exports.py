@@ -5,11 +5,12 @@ from typing import List, Tuple
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.utils import get_column_letter
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Image as RLImage, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
-from reportlab.lib.styles import getSampleStyleSheet
 from sqlalchemy.orm import Session
 
 from backend.models import ActionProposal, Product, Supermarket
@@ -37,9 +38,8 @@ def generate_dispatch_excel(db: Session) -> bytes:
     ws = wb.active
     ws.title = "Dhaka Dispatch Manifest"
 
-    # Title banner
-    ws.merge_cells("A1:J1")
-    ws["A1"] = "ZeroSpoil B2B Cold-Chain Dispatch Manifest — Dhaka Hub [SYNTHETIC]"
+    ws.merge_cells("A1:K1")
+    ws["A1"] = "ZeroSpoil v2.1 B2B Cold-Chain Dispatch Manifest — Dhaka Hub"
     ws["A1"].font = Font(name="Calibri", size=14, bold=True, color="FFFFFF")
     ws["A1"].fill = PatternFill(start_color="14532D", end_color="14532D", fill_type="solid")
     ws["A1"].alignment = Alignment(horizontal="left", vertical="center")
@@ -53,9 +53,10 @@ def generate_dispatch_excel(db: Session) -> bytes:
         "Product SKU",
         "Qty (kg)",
         "Markdown (%)",
-        "Truck ID",
-        "Driver",
-        "Approval Status",
+        "Net Gain (BDT)",
+        "Truck / Partner",
+        "Status",
+        "Approved By",
     ]
     ws.append(headers)
     header_fill = PatternFill(start_color="E7F6EC", end_color="E7F6EC", fill_type="solid")
@@ -64,8 +65,7 @@ def generate_dispatch_excel(db: Session) -> bytes:
         cell.font = Font(bold=True, color="14532D")
         cell.fill = header_fill
 
-    rows = _fetch_manifest_rows(db)
-    for prop, store, prod in rows:
+    for prop, store, prod in _fetch_manifest_rows(db):
         ws.append(
             [
                 prop.proposal_code,
@@ -75,16 +75,16 @@ def generate_dispatch_excel(db: Session) -> bytes:
                 prod.name,
                 round(prop.recommended_qty_kg, 1),
                 prop.discount_pct,
-                prop.truck_id or "TBD-REEFER",
-                prop.driver_name or "Assigned at Hub",
+                round(prop.net_profit_bdt or prop.projected_savings_bdt, 0),
+                prop.truck_id or "Recovery Van",
                 prop.status,
+                prop.approved_by_email or "Pending",
             ]
         )
 
-    widths = [16, 12, 24, 28, 28, 12, 14, 15, 18, 16]
+    widths = [16, 12, 24, 28, 28, 12, 14, 15, 16, 14, 24]
     for i, w in enumerate(widths, start=1):
-        col_letter = chr(64 + i)
-        ws.column_dimensions[col_letter].width = w
+        ws.column_dimensions[get_column_letter(i)].width = w
 
     buf = io.BytesIO()
     wb.save(buf)
@@ -92,7 +92,7 @@ def generate_dispatch_excel(db: Session) -> bytes:
     return buf.getvalue()
 
 
-def generate_dispatch_pdf(db: Session) -> bytes:
+def generate_dispatch_pdf(db: Session, requested_by: str = "Operations Desk") -> bytes:
     buf = io.BytesIO()
     doc = SimpleDocTemplate(
         buf,
@@ -105,23 +105,21 @@ def generate_dispatch_pdf(db: Session) -> bytes:
     styles = getSampleStyleSheet()
     story = []
 
-    # Official ZeroSpoil Master Logo stamp
     logo_path = next((p for p in LOGO_CANDIDATES if p.exists()), None)
     if logo_path is not None:
         story.append(RLImage(str(logo_path), width=58 * mm, height=21 * mm, kind="proportional"))
         story.append(Spacer(1, 4 * mm))
 
-    story.append(Paragraph("<b>ZeroSpoil — Dhaka B2B Cold-Chain Driver Route Manifest</b>", styles["Title"]))
+    story.append(Paragraph("<b>ZeroSpoil v2.1 — Dhaka Cold-Chain Dispatch Manifest</b>", styles["Title"]))
     story.append(
         Paragraph(
-            f"Generated: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} | "
-            "Dispatcher: Kabir Hossain (Pran Logistics Hub) | Tag: [SYNTHETIC]",
+            f"Generated: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} | Requested by: {requested_by}",
             styles["Normal"],
         )
     )
     story.append(Spacer(1, 5 * mm))
 
-    table_data = [["Code", "Store & Corridor", "Product", "Qty (kg)", "Truck / Driver", "Status"]]
+    table_data = [["Code", "Store & Corridor", "Product", "Qty (kg)", "Status", "Approver"]]
     rows = _fetch_manifest_rows(db)
     total_qty = 0.0
     total_savings = 0.0
@@ -134,12 +132,12 @@ def generate_dispatch_pdf(db: Session) -> bytes:
                 f"{store.name}\n({prop.route_corridor or store.route_corridor})",
                 prod.name,
                 f"{prop.recommended_qty_kg:.1f}",
-                f"{prop.truck_id or 'DM-T-11-4021'}\n{prop.driver_name or 'Hub Driver'}",
                 prop.status,
+                prop.approved_by_email or "Pending",
             ]
         )
 
-    tbl = Table(table_data, colWidths=[26 * mm, 46 * mm, 42 * mm, 16 * mm, 32 * mm, 20 * mm])
+    tbl = Table(table_data, colWidths=[26 * mm, 46 * mm, 42 * mm, 16 * mm, 20 * mm, 32 * mm])
     tbl.setStyle(
         TableStyle(
             [
@@ -159,8 +157,8 @@ def generate_dispatch_pdf(db: Session) -> bytes:
     story.append(Spacer(1, 6 * mm))
     story.append(
         Paragraph(
-            f"<b>Summary:</b> {len(rows)} operational directives | Total Volume: {total_qty:.1f} kg | "
-            f"Projected Capital Saved: BDT {total_savings:,.0f} | Governance: M-09 Human-in-the-Loop Enforced.",
+            f"<b>Summary:</b> {len(rows)} directives | Volume: {total_qty:.1f} kg | "
+            f"Projected Recovery: BDT {total_savings:,.0f} | Governance: M-09 Human Sign-Off.",
             styles["Normal"],
         )
     )

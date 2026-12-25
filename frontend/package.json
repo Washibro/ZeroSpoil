@@ -9,8 +9,16 @@
     "preview": "vite preview --port 5173"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "^0.10.35",
+    "@react-oauth/google": "^0.12.2",
+    "jsqr": "^1.4.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.469.0",
+    "qrcode.react": "^4.2.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^6.30.6",
     "recharts": "^2.15.0"
   },
   "devDependencies": {

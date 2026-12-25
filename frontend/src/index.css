@@ -10,7 +10,7 @@
   --canvas-bg: #FAF8F5;
   --text-primary: #1C1917;
   --text-muted: #57534E;
-  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg: rgba(255, 255, 255, 0.82);
   --glass-border: #E7E5E4;
 }
 
@@ -18,13 +18,13 @@
   --canvas-bg: #0F0E0D;
   --text-primary: #FAFAF9;
   --text-muted: #A8A29E;
-  --glass-bg: rgba(28, 25, 23, 0.80);
+  --glass-bg: rgba(28, 25, 23, 0.84);
   --glass-border: #292524;
 }
 
 html,
 body {
-  width: 100vw;
+  width: 100%;
   min-height: 100vh;
   margin: 0;
   padding: 0;
@@ -54,36 +54,105 @@ body {
 
 /* Clickable Marquee Ticker Tape */
 @keyframes zerospoil-marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: zerospoil-marquee 34s linear infinite;
+  animation: zerospoil-marquee 38s linear infinite;
 }
 
 .marquee-container:hover .marquee-track {
   animation-play-state: paused;
 }
 
-/* Animated target reticle for Vision Ripeness Scanner */
-@keyframes reticle-pulse {
-  0%, 100% {
-    opacity: 0.75;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.03);
-  }
+/* Leaflet dark-mode tile tinting & clean z-index stacking */
+.leaflet-container {
+  z-index: 10 !important;
+  font-family: var(--font-sans) !important;
 }
 
-.reticle-pulse {
-  animation: reticle-pulse 1.8s ease-in-out infinite;
+.dark .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(180deg) brightness(0.88) contrast(0.92);
+}
+
+/* Strict A4 Portrait Print & PDF Export Rules */
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+  }
+
+  html,
+  body,
+  html.dark,
+  .dark body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    width: auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .glass-card,
+  .dark .glass-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E7EB !important;
+    backdrop-filter: none !important;
+    color: #111827 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  header,
+  footer,
+  nav,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  .sticky,
+  .fixed,
+  [class*="overflow-"] {
+    position: static !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  h1, h2, h3 {
+    color: #111827 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  tr,
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  .print-container {
+    max-width: 186mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  .recharts-wrapper,
+  .recharts-surface {
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
 }

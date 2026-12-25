@@ -1,181 +1,296 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { GoogleLogin } from "@react-oauth/google";
+import { CloudSun, FileText, Recycle, ShieldCheck, Store } from "lucide-react";
 import { api } from "../lib/api";
 
-const TELEMETRY_PHASES = [
-  {
-    pct: 30,
-    tag: "STORE NETWORK (30%)",
-    message: "Connecting Shwapno, Agora, Meena Bazar, Unimart...",
-  },
-  {
-    pct: 65,
-    tag: "WEATHER TELEMETRY (65%)",
-    message: "Dhaka Ambient Temperature & Rainfall Live...",
-  },
-  {
-    pct: 88,
-    tag: "SHELF-LIFE MODELS (88%)",
-    message: "USDA FoodKeeper Perishable Guidelines Calibrated...",
-  },
-  {
-    pct: 100,
-    tag: "DISPATCH READY (100%)",
-    message: "Supply Chain & Spoilage Optimization Active",
-  },
+const BOOT_PILLS = [
+  { key: "auth", label: "Auth", Icon: ShieldCheck },
+  { key: "branches", label: "12 Branches", Icon: Store },
+  { key: "weather", label: "Weather", Icon: CloudSun },
+  { key: "recovery", label: "Recovery", Icon: Recycle },
 ];
 
+export function BootHydrationScreen({ stageLabel = "INITIALIZING", progress = 15, activeSteps = 1, wakingServer = false }) {
+  return (
+    <div className="w-full min-h-screen flex items-center justify-center px-4 py-10 bg-[#FAF8F5] dark:bg-[#0F0E0D]">
+      <div className="glass-card w-full max-w-[30rem] rounded-2xl p-8 text-center">
+        <img
+          src="/zerospoil-logo.png"
+          alt="ZeroSpoil"
+          className="h-16 mx-auto object-contain mb-6 dark:hidden"
+        />
+        <img
+          src="/zerospoil-logo-dark.png"
+          alt="ZeroSpoil"
+          className="h-16 mx-auto object-contain mb-6 hidden dark:block"
+        />
+
+        <div className="flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-2">
+          <span>{stageLabel}</span>
+          <span className="tabular-nums">{progress}%</span>
+        </div>
+
+        <div className="w-full h-2 rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
+          <div
+            className="h-full bg-emerald-600 transition-all duration-300 ease-out"
+            style={{ width: `${Math.min(100, Math.max(5, progress))}%` }}
+          />
+        </div>
+
+        {wakingServer && (
+          <p className="mt-3 text-[0.75rem] text-amber-700 dark:text-amber-300">
+            Waking server...
+          </p>
+        )}
+
+        <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[0.75rem]">
+          {BOOT_PILLS.map(({ key, label, Icon }, idx) => (
+            <div
+              key={key}
+              className={`py-2 px-2 rounded-lg border flex items-center justify-center gap-1.5 font-medium transition-colors ${
+                idx < activeSteps
+                  ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300"
+                  : "border-stone-200 dark:border-stone-800 text-stone-400"
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5 shrink-0" />
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function StartupAndLogin({ onAuthenticated }) {
-  const [phaseIdx, setPhaseIdx] = useState(0);
-  const [loaderDone, setLoaderDone] = useState(false);
-  const [loadingAuth, setLoadingAuth] = useState(false);
-  const [oauthNotice, setOauthNotice] = useState("");
+  const [mode, setMode] = useState("login"); // login | register
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [role, setRole] = useState("manager");
+  const [partners, setPartners] = useState([]);
+  const [partnerId, setPartnerId] = useState("");
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [booting, setBooting] = useState(false);
+  const [waking, setWaking] = useState(false);
+
+  const hasGoogleClient = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
 
   useEffect(() => {
-    const timers = [
-      setTimeout(() => setPhaseIdx(1), 500),
-      setTimeout(() => setPhaseIdx(2), 1050),
-      setTimeout(() => setPhaseIdx(3), 1550),
-      setTimeout(() => setLoaderDone(true), 2000),
-    ];
-    return () => timers.forEach(clearTimeout);
+    const t = setTimeout(() => setWaking(true), 3000);
+    api
+      .health()
+      .then(() => setBooting(false))
+      .catch(() => {})
+      .finally(() => {
+        clearTimeout(t);
+        setWaking(false);
+      });
+    return () => clearTimeout(t);
   }, []);
 
-  const handleDemoLogin = async () => {
-    setLoadingAuth(true);
+  const handleLocalSubmit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
     setError("");
     try {
-      const data = await api.demoLogin();
+      const data =
+        mode === "login"
+          ? await api.login({ email, password })
+          : await api.register({
+              email,
+              password,
+              full_name: fullName,
+              role,
+              partner_id: role === "recovery_partner" && partnerId ? Number(partnerId) : undefined,
+            });
       onAuthenticated(data);
     } catch (err) {
-      setError("Could not reach backend on port 8000. Verify FastAPI is running.");
+      setError(err.message || "Authentication failed.");
     } finally {
-      setLoadingAuth(false);
+      setBusy(false);
     }
   };
 
-  const handleGoogleSlot = () => {
-    setOauthNotice(
-      "Enterprise Google OAuth 2.0 Client ID binding is ready for production SSO. Signing you into the verified Pran Logistics Hub demo workspace."
-    );
-    setTimeout(() => {
-      handleDemoLogin();
-    }, 650);
+  const handleDemo = async (demoRole = "manager") => {
+    setBusy(true);
+    setError("");
+    try {
+      const data = await api.demoLogin(demoRole);
+      onAuthenticated(data);
+    } catch (err) {
+      setError(err.message || "Backend unreachable on port 8000.");
+    } finally {
+      setBusy(false);
+    }
   };
 
-  const activePhase = TELEMETRY_PHASES[phaseIdx];
+  const handleGoogleSuccess = async (resp) => {
+    if (!resp?.credential) return;
+    setBusy(true);
+    setError("");
+    try {
+      const data = await api.googleAuth(resp.credential);
+      onAuthenticated(data);
+    } catch (err) {
+      setError(err.message || "Google sign-in failed.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (booting) {
+    return <BootHydrationScreen stageLabel="AUTH CHECK" progress={35} activeSteps={1} wakingServer={waking} />;
+  }
 
   return (
-    <div className="w-[100vw] min-h-[100vh] flex items-center justify-center px-4 py-10 bg-[#FAF8F5] dark:bg-[#0F0E0D]">
-      {!loaderDone ? (
-        <div className="glass-card w-full max-w-[30rem] rounded-2xl p-8 text-center">
-          <img
-            src="/zerospoil-logo.png"
-            alt="ZeroSpoil — Predict Smart. Stock Right. Waste Less."
-            className="h-16 mx-auto object-contain mb-6"
+    <div className="w-full min-h-screen flex flex-col items-center justify-center px-4 py-10 bg-[#FAF8F5] dark:bg-[#0F0E0D]">
+      <div className="glass-card w-full max-w-[30rem] rounded-2xl p-7">
+        <div className="text-center border-b border-stone-200 dark:border-stone-800 pb-5">
+          <img src="/zerospoil-logo.png" alt="ZeroSpoil" className="h-14 mx-auto object-contain mb-3 dark:hidden" />
+          <img src="/zerospoil-logo-dark.png" alt="ZeroSpoil" className="h-14 mx-auto object-contain mb-3 hidden dark:block" />
+          <h1 className="font-display text-[1.375rem] font-semibold text-stone-900 dark:text-stone-50">
+            Dhaka Supply Command Center
+          </h1>
+          <p className="text-[0.8125rem] text-stone-600 dark:text-stone-400 mt-1">
+            12 Dhaka supermarket branches · 8 recovery partners
+          </p>
+        </div>
+
+        {/* Mode Switcher */}
+        <div className="mt-5 grid grid-cols-2 gap-1 p-1 rounded-xl bg-stone-100 dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+          {[
+            { id: "login", label: "Sign In" },
+            { id: "register", label: "Create Account" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                setMode(tab.id);
+                setError("");
+              }}
+              className={`py-2 rounded-lg text-[0.8125rem] font-semibold transition-colors cursor-pointer ${
+                mode === tab.id
+                  ? "bg-white dark:bg-stone-800 text-stone-900 dark:text-stone-50 shadow-sm"
+                  : "text-stone-500 hover:text-stone-800 dark:hover:text-stone-200"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <form onSubmit={handleLocalSubmit} className="mt-4 space-y-3">
+          {mode === "register" && (
+            <input
+              type="text"
+              required
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              placeholder="Full name"
+              className="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3.5 py-2.5 text-[0.8125rem] focus:outline-none focus:border-emerald-600"
+            />
+          )}
+
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Work email"
+            className="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3.5 py-2.5 text-[0.8125rem] focus:outline-none focus:border-emerald-600"
           />
 
-          <div className="flex items-center justify-between text-[0.6875rem] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2">
-            <span>{activePhase.tag}</span>
-            <span className="tabular-nums">{activePhase.pct}%</span>
-          </div>
+          <input
+            type="password"
+            required
+            minLength={6}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Password"
+            className="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3.5 py-2.5 text-[0.8125rem] focus:outline-none focus:border-emerald-600"
+          />
 
-          <div className="w-full h-2 rounded-full bg-stone-200 dark:bg-stone-800 overflow-hidden">
-            <div
-              className="h-full bg-emerald-600 transition-all duration-400 ease-out"
-              style={{ width: `${activePhase.pct}%` }}
-            />
-          </div>
+          {mode === "register" && (
+            <select
+              value={role}
+              onChange={(e) => {
+                setRole(e.target.value);
+                setPartners([]);
+                setPartnerId("");
+              }}
+              className="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3.5 py-2.5 text-[0.8125rem]"
+            >
+              <option value="manager">Branch Manager</option>
+              <option value="recovery_partner">Recovery Partner (Biogas / Compost / NGO / Feed)</option>
+            </select>
+          )}
 
-          <p className="mt-4 text-[0.8125rem] text-stone-600 dark:text-stone-300 min-h-[1.5rem]">
-            {activePhase.message}
-          </p>
-
-          <div className="mt-6 grid grid-cols-4 gap-2 text-[0.6875rem]">
-            {["Stores", "Weather", "FoodKeeper", "Dispatch"].map((label, idx) => (
-              <div
-                key={label}
-                className={`py-1.5 rounded-lg border text-center font-medium transition-colors ${
-                  idx <= phaseIdx
-                    ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300"
-                    : "border-stone-200 dark:border-stone-800 text-stone-400"
-                }`}
-              >
-                {label}
-              </div>
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div className="glass-card w-full max-w-[30rem] rounded-2xl p-8">
-          <div className="text-center border-b border-stone-200 dark:border-stone-800 pb-5">
-            <img
-              src="/zerospoil-logo.png"
-              alt="ZeroSpoil"
-              className="h-14 mx-auto object-contain mb-3"
-            />
-            <h1 className="font-display text-[1.375rem] font-bold text-stone-900 dark:text-stone-50">
-              Dhaka B2B Supply Command Center
-            </h1>
-            <p className="text-[0.8125rem] text-stone-600 dark:text-stone-400 mt-1">
-              Perishable distribution &amp; spoilage prevention across 4 Dhaka supermarkets
-            </p>
-          </div>
-
-          <div className="mt-5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-4">
-            <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-              Verified Enterprise Persona
-            </p>
-            <p className="font-display text-[1.0625rem] font-bold text-stone-900 dark:text-stone-100 mt-1">
-              Kabir Hossain
-            </p>
-            <p className="text-[0.8125rem] text-stone-600 dark:text-stone-300">
-              Head of Fresh Supply Chain &amp; Supermarket Dispatch
-            </p>
-            <p className="text-[0.75rem] text-stone-500 dark:text-stone-400 mt-0.5">
-              Pran Logistics Hub &middot; Dhaka Cold-Chain Network (BDT)
-            </p>
-          </div>
+          {mode === "register" && role === "recovery_partner" && partners.length > 0 && (
+            <select
+              value={partnerId}
+              onChange={(e) => setPartnerId(e.target.value)}
+              className="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-3.5 py-2.5 text-[0.8125rem]"
+            >
+              {partners.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name} ({p.partner_type})
+                </option>
+              ))}
+            </select>
+          )}
 
           {error && (
-            <div className="mt-4 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 p-3 text-[0.8125rem] text-rose-700 dark:text-rose-300">
+            <div className="rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 px-3 py-2 text-[0.8125rem] text-rose-700 dark:text-rose-300">
               {error}
             </div>
           )}
 
-          {oauthNotice && (
-            <div className="mt-4 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 p-3 text-[0.75rem] text-sky-800 dark:text-sky-200">
-              {oauthNotice}
-            </div>
-          )}
+          <button
+            type="submit"
+            disabled={busy}
+            className="w-full py-2.5 px-4 rounded-xl bg-stone-900 dark:bg-stone-100 hover:opacity-90 disabled:opacity-60 text-white dark:text-stone-900 text-[0.875rem] font-semibold cursor-pointer"
+          >
+            {busy ? "Signing in..." : mode === "login" ? "Sign In" : "Create Account"}
+          </button>
+        </form>
 
-          <div className="mt-5 space-y-3">
+        {hasGoogleClient && (
+          <div className="mt-4 flex justify-center">
+            <GoogleLogin onSuccess={handleGoogleSuccess} onError={() => setError("Google sign-in cancelled.")} />
+          </div>
+        )}
+
+        <div className="mt-5 pt-4 border-t border-stone-200 dark:border-stone-800 space-y-2.5">
+          <button
+            type="button"
+            onClick={() => handleDemo("manager")}
+            disabled={busy}
+            className="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-[0.875rem] font-semibold transition-colors cursor-pointer"
+          >
+            Try Demo Account (No Signup)
+          </button>
+
+          <div className="flex items-center justify-between text-[0.75rem] pt-1">
             <button
               type="button"
-              onClick={handleDemoLogin}
-              disabled={loadingAuth}
-              className="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white text-[0.875rem] font-semibold transition-colors cursor-pointer"
+              onClick={() => handleDemo("recovery_partner")}
+              disabled={busy}
+              className="text-emerald-700 dark:text-emerald-400 hover:underline font-medium cursor-pointer"
             >
-              {loadingAuth ? "Opening Command Center..." : "1-Click Demo Login as Kabir Hossain"}
+              Preview as Recovery Partner
             </button>
-
-            <button
-              type="button"
-              onClick={handleGoogleSlot}
-              disabled={loadingAuth}
-              className="w-full py-2.5 px-4 rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 hover:bg-stone-50 dark:hover:bg-stone-800 text-stone-800 dark:text-stone-100 text-[0.8125rem] font-semibold flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
-            >
-              <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z" />
-                <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z" />
-                <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z" />
-                <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z" />
-              </svg>
-              <span>Continue with Google</span>
-            </button>
+            <Link to="/docs" className="inline-flex items-center gap-1 text-stone-600 dark:text-stone-300 hover:text-emerald-700 font-medium">
+              <FileText className="w-3.5 h-3.5" />
+              <span>View Live Pitch &amp; /docs</span>
+            </Link>
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }

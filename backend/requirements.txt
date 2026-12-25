@@ -6,6 +6,9 @@ pydantic==2.10.4
 python-dotenv==1.0.1
 httpx==0.28.1
 PyJWT==2.10.1
+pwdlib[argon2]>=0.2.1
+google-auth>=2.35.0
+requests>=2.32.0
 numpy==2.2.1
 scikit-learn==1.6.0
 networkx==3.4.2

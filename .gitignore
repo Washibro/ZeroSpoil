@@ -1,10 +1,31 @@
+# Python virtual environments & caches
 venv/
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+
+# Environment secrets (keep .env.example templates tracked)
 .env
+.env.*
 backend/.env
+backend/.env.*
 frontend/.env
+frontend/.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Node & Vite build output
+node_modules/
 frontend/node_modules/
 frontend/dist/
+frontend/.vite/
+
+# Logs & OS junk
+*.log
 .DS_Store
+Thumbs.db
+
+# Local agent skills
+.agents/

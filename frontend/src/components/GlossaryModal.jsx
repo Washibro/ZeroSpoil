@@ -11,7 +11,7 @@ export function InfoPill({ termKey, onOpen, label }) {
         onOpen(termKey);
       }}
       title={label ? `Explain ${label}` : "Plain-language explanation"}
-      className="inline-flex items-center justify-center w-5 h-5 rounded-full border border-stone-300 dark:border-stone-600 text-[0.6875rem] font-semibold text-stone-600 dark:text-stone-300 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors cursor-pointer shrink-0"
+      className="inline-flex items-center justify-center w-5 h-5 rounded-full border border-stone-300 dark:border-stone-600 text-xs font-semibold text-stone-600 dark:text-stone-300 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-colors cursor-pointer shrink-0"
       aria-label={`Information about ${label || termKey}`}
     >
       i
@@ -35,21 +35,21 @@ export function GlossaryModal({ termKey, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="glass-card w-full max-w-[34rem] rounded-2xl p-6 text-left shadow-2xl"
+        className="glass-card w-full max-w-[34rem] rounded-2xl p-6 text-left shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-stone-200 dark:border-stone-700 pb-3">
           <div>
-            <p className="text-[0.6875rem] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
               {entry.category}
             </p>
-            <h3 className="font-display text-[1.25rem] font-bold mt-0.5 text-stone-900 dark:text-stone-50">
+            <h3 className="font-display text-[1.25rem] font-semibold mt-0.5 text-stone-900 dark:text-stone-50">
               {entry.title}
             </h3>
           </div>
@@ -64,8 +64,8 @@ export function GlossaryModal({ termKey, onClose }) {
         </div>
 
         <div className="mt-4 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 p-4">
-          <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-1">
-            In Easy Words
+          <p className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 mb-1">
+            In easy words
           </p>
           <p className="text-[0.875rem] leading-relaxed text-stone-800 dark:text-stone-200">
             {entry.easyWords}
@@ -73,8 +73,8 @@ export function GlossaryModal({ termKey, onClose }) {
         </div>
 
         <div className="mt-4">
-          <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">
-            How ZeroSpoil Uses This in Dhaka
+          <p className="text-xs font-semibold text-stone-500 dark:text-stone-400 mb-1">
+            How ZeroSpoil uses this in Dhaka
           </p>
           <p className="text-[0.8125rem] leading-relaxed text-stone-700 dark:text-stone-300">
             {entry.dhakaWorkflow}
